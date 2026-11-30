@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { BarChart3, CalendarClock, Layers, Search, Target, Wallet, type LucideIcon } from 'lucide-react';
+import { BarChart3, Bell, CalendarClock, FolderKanban, Layers, Search, Target, Upload, Wallet, type LucideIcon } from 'lucide-react';
 
 const steps = [
   { n: '01', title: 'Crie sua conta', text: 'Cadastro com e-mail e senha. Escolha se o espaço é pessoal ou do seu negócio.' },
-  { n: '02', title: 'Registre o que aconteceu', text: 'Digite o lançamento em uma linha. O CaixaPro sugere valor, tipo e categoria para você confirmar.' },
+  { n: '02', title: 'Registre o que aconteceu', text: 'Digite o lançamento em uma linha ou importe o extrato do banco (CSV ou OFX). O CaixaPro sugere a categoria e você confirma antes de salvar.' },
   { n: '03', title: 'Veja para onde o dinheiro vai', text: 'Saldo, receitas, despesas e categorias calculados a partir dos seus registros.' },
 ];
 
@@ -28,11 +28,14 @@ export function HowItWorks() {
 
 const features: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Wallet, title: 'Receitas e despesas', text: 'Registre, edite e exclua movimentações com valores em formato brasileiro, sem erro de centavos.' },
-  { icon: Search, title: 'Histórico com busca e filtros', text: 'Encontre qualquer lançamento por descrição, data, categoria ou tipo.' },
+  { icon: Upload, title: 'Importe o extrato do banco', text: 'Envie o arquivo CSV ou OFX do seu banco, revise tudo antes de salvar e evite lançar duas vezes o que já está registrado.' },
   { icon: Layers, title: 'Categorias automáticas', text: 'Regras e palavras-chave sugerem a categoria. Você corrige e o CaixaPro lembra a sua preferência.' },
-  { icon: BarChart3, title: 'Indicadores reais', text: 'Saldo registrado, resultado do período e distribuição por categoria, sempre a partir dos seus dados.' },
+  { icon: FolderKanban, title: 'Projetos: obra, viagem, evento', text: 'Acompanhe os gastos de um projeto à parte. Ao encerrar, você escolhe o que lançar no extrato, sem duplicar.' },
   { icon: Target, title: 'Orçamentos e metas', text: 'Defina limites mensais por categoria e acompanhe o quanto já foi usado.' },
+  { icon: Bell, title: 'Lembretes para registrar', text: 'Ative avisos opcionais no celular ou no computador. Você só é lembrado se ainda não lançou nada no dia.' },
   { icon: CalendarClock, title: 'Contas recorrentes', text: 'Mantenha à vista o que se repete todo mês, inclusive contas a pagar e a receber no negócio.' },
+  { icon: Search, title: 'Histórico com busca e filtros', text: 'Encontre qualquer lançamento por descrição, data, categoria ou tipo.' },
+  { icon: BarChart3, title: 'Indicadores reais', text: 'Saldo registrado, resultado do período e distribuição por categoria, sempre a partir dos seus dados.' },
 ];
 
 export function MobileApp() {
@@ -79,7 +82,7 @@ export function Features() {
               meu dinheiro?
             </p>
             <p className="mt-4 max-w-md text-sm text-faint">
-              Alguns recursos, como orçamentos avançados, metas e recorrências, chegam por etapas e dependem do plano.
+              Alguns recursos, como metas, recorrências, exportação e projetos sem limite, fazem parte do plano Pro.
             </p>
           </div>
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -99,7 +102,7 @@ export function Features() {
   );
 }
 
-const personal = ['Salários e outras receitas', 'Despesas do dia a dia por categoria', 'Orçamentos mensais', 'Metas e contas recorrentes'];
+const personal = ['Salários e outras receitas', 'Despesas do dia a dia por categoria', 'Orçamentos mensais e metas', 'Projetos de obra, viagem ou evento'];
 const business = ['Vendas e despesas operacionais', 'Contas a pagar e a receber', 'Fluxo de caixa e resultado do período', 'Relatórios mensais'];
 
 export function Audiences() {

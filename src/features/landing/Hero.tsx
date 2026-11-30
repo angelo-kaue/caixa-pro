@@ -78,6 +78,7 @@ export function Hero() {
         <ul className="mt-9 space-y-2.5 text-sm text-mute">
           {[
             'Registre um gasto digitando como falaria: "50 Uber".',
+            'Importe o extrato do banco (CSV ou OFX) sem duplicar lançamentos.',
             'Pessoal e empresa em espaços separados.',
             'Plano Free sem cartão de crédito.',
           ].map((t) => (

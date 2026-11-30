@@ -7,7 +7,15 @@ const items = [
   },
   {
     q: 'Ele se conecta ao meu banco?',
-    a: 'Não. O saldo exibido é o saldo registrado a partir dos lançamentos que você faz, e pode diferir do saldo real da sua conta.',
+    a: 'Não há conexão automática com o banco. Você pode importar o extrato (arquivo CSV ou OFX que o seu banco gera), revisar e confirmar; o CaixaPro avisa o que parece já estar registrado para não duplicar. O saldo exibido é o saldo registrado nos lançamentos e pode diferir do saldo real da sua conta.',
+  },
+  {
+    q: 'Posso acompanhar os gastos de uma obra ou de uma viagem?',
+    a: 'Sim, em Projetos. Você registra os gastos à parte, vê o total e a média por dia (e o orçamento, se definir um) e, ao encerrar, escolhe o que lançar no extrato. O que já estiver no extrato é vinculado, não duplicado. O plano Free permite 2 projetos em andamento ao mesmo tempo.',
+  },
+  {
+    q: 'Como funcionam os lembretes?',
+    a: 'São opcionais: você ativa em Minha conta, em cada aparelho. O CaixaPro envia até 3 avisos por dia para registrar seus gastos e só avisa se você ainda não lançou nada no dia. No iPhone, é preciso instalar o CaixaPro na tela de início antes.',
   },
   {
     q: 'Posso separar finanças pessoais e do negócio?',

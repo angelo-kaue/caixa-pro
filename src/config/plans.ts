@@ -26,6 +26,8 @@ export interface PlanLimits {
   maxTransactionsPerMonth: number | null;
   historyMonths: number | null;
   maxActiveBudgets: number | null;
+  /** Projetos em andamento ao mesmo tempo (encerrados não contam). */
+  maxActiveProjects: number | null;
   maxMembers: number | null;
 }
 
@@ -75,7 +77,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
     tagline: 'Para começar a organizar o dinheiro.',
     priceCents: 0,
     priceIsStartingAt: false,
-    limits: { maxTransactionsPerMonth: 100, historyMonths: 3, maxActiveBudgets: 3, maxMembers: 1 },
+    limits: { maxTransactionsPerMonth: 100, historyMonths: 3, maxActiveBudgets: 3, maxActiveProjects: 2, maxMembers: 1 },
     features: { ...none },
     highlights: [
       'Até 100 lançamentos por mês',
@@ -84,6 +86,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
       'Categorização automática por regras',
       'Resumo mensal',
       'Até 3 orçamentos ativos',
+      'Até 2 projetos em andamento (obra, viagem...)',
       'Uma pessoa por espaço de trabalho',
     ],
   },
@@ -93,7 +96,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
     tagline: 'Para quem quer entender e melhorar os números.',
     priceCents: 1990,
     priceIsStartingAt: false,
-    limits: { maxTransactionsPerMonth: null, historyMonths: null, maxActiveBudgets: null, maxMembers: 1 },
+    limits: { maxTransactionsPerMonth: null, historyMonths: null, maxActiveBudgets: null, maxActiveProjects: null, maxMembers: 1 },
     features: { ...proFeatures },
     highlights: [
       'Lançamentos ilimitados',
@@ -101,6 +104,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
       'Gráficos avançados e comparação entre períodos',
       'Insights financeiros',
       'Orçamentos ilimitados e metas financeiras',
+      'Projetos ilimitados em andamento (obra, viagem...)',
       'Recorrências',
       'Exportação e relatórios detalhados',
     ],
@@ -111,7 +115,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
     tagline: 'Para negócios com mais de uma pessoa ou unidade.',
     priceCents: 7990,
     priceIsStartingAt: true,
-    limits: { maxTransactionsPerMonth: null, historyMonths: null, maxActiveBudgets: null, maxMembers: null },
+    limits: { maxTransactionsPerMonth: null, historyMonths: null, maxActiveBudgets: null, maxActiveProjects: null, maxMembers: null },
     features: {
       ...proFeatures,
       multiUser: true,

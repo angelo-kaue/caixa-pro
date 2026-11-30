@@ -16,6 +16,8 @@ from (values
   ('0007_lgpd', exists (select 1 from fn where proname = 'export_my_data')),
   ('0008_pix_clears_card_ref', exists (select 1 from fn where proname = 'grant_paid_period' and prosrc like '%p_mode = ''pix'' then null%')),
   ('0009_edit_initial_balance', exists (select 1 from fn where proname = 'set_initial_balance')),
-  ('0010_push_reminders', to_regclass('public.push_subscriptions') is not null and exists (select 1 from fn where proname = 'reminder_targets'))
+  ('0010_push_reminders', to_regclass('public.push_subscriptions') is not null and exists (select 1 from fn where proname = 'reminder_targets')),
+  ('0011_projects', to_regclass('public.projects') is not null and exists (select 1 from fn where proname = 'launch_project_entries')),
+  ('0012_project_limits', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'plans' and column_name = 'max_active_projects'))
 ) as m(migracao, aplicada)
 order by m.migracao;

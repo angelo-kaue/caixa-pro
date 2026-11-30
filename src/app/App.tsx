@@ -8,6 +8,8 @@ import { PlanPage } from '@/features/billing/PlanPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { OnboardingPage } from '@/features/onboarding/OnboardingPage';
 import { PlanningPage } from '@/features/planning/PlanningPage';
+import { ProjectDetailPage } from '@/features/projects/ProjectDetailPage';
+import { ProjectsPage } from '@/features/projects/ProjectsPage';
 import { InstallHint } from '@/features/pwa/InstallHint';
 import { TransactionsPage } from '@/features/transactions/TransactionsPage';
 import { RequireWorkspace } from '@/features/workspace/guards';
@@ -57,6 +59,8 @@ export function App() {
             <Route index element={<DashboardPage />} />
             <Route path="lancamentos" element={<TransactionsPage />} />
             <Route path="planejamento" element={<PlanningPage />} />
+            <Route path="projetos" element={<ProjectsPage />} />
+            <Route path="projetos/:id" element={<ProjectDetailPage />} />
             <Route path="plano" element={<PlanPage />} />
             <Route path="conta" element={<AccountPage />} />
             <Route path="contas" element={<BillsPage />} />

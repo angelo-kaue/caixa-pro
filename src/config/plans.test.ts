@@ -20,6 +20,7 @@ describe('catálogo de planos', () => {
       maxTransactionsPerMonth: 100,
       historyMonths: 3,
       maxActiveBudgets: 3,
+      maxActiveProjects: 2,
       maxMembers: 1,
     });
   });
@@ -52,5 +53,12 @@ describe('sincronia entre plans.ts e o banco', () => {
     const initial = readFileSync(resolve(__dirname, '../../supabase/migrations/0001_core_schema.sql'), 'utf8');
     const { maxTransactionsPerMonth, historyMonths, maxActiveBudgets, maxMembers } = PLANS.free.limits;
     expect(initial).toContain(`('free', 'Free', 0, ${maxTransactionsPerMonth}, ${historyMonths}, ${maxActiveBudgets}, ${maxMembers})`);
+  });
+
+  it('limite de projetos em andamento do Free bate com a migração 0012 e Pro/Enterprise são ilimitados', () => {
+    const sql12 = readFileSync(resolve(__dirname, '../../supabase/migrations/0012_project_limits.sql'), 'utf8');
+    expect(sql12).toContain(`update public.plans set max_active_projects = ${PLANS.free.limits.maxActiveProjects} where id = 'free';`);
+    expect(PLANS.pro.limits.maxActiveProjects).toBeNull();
+    expect(PLANS.enterprise.limits.maxActiveProjects).toBeNull();
   });
 });

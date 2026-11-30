@@ -111,3 +111,29 @@ export interface SubscriptionInfo {
   access_until: string | null;
   cancel_at_period_end: boolean;
 }
+
+export type ProjectStatus = 'open' | 'closed';
+/** pending: ainda não decidido | launched: virou despesa no extrato | linked: já estava no extrato | skipped: não lançado */
+export type EntryLaunchState = 'pending' | 'launched' | 'linked' | 'skipped';
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  status: ProjectStatus;
+  budget_cents: number | null;
+  started_on: string;
+  closed_on: string | null;
+  total_cents: number;
+  entries_count: number;
+  pending_count: number;
+}
+
+export interface ProjectEntry {
+  id: string;
+  occurred_on: string;
+  description: string;
+  amount_cents: number;
+  launch_state: EntryLaunchState;
+  transaction_id: string | null;
+  created_at: string;
+}

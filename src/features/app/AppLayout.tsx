@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, FileText, LayoutDashboard, List, Target, UserRound } from 'lucide-react';
+import { BarChart3, FileText, FolderKanban, LayoutDashboard, List, Target, UserRound } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import clsx from 'clsx';
 import { PLANS } from '@/config/plans';
@@ -18,6 +18,7 @@ const baseNav = [
   { to: '/app/planejamento', label: 'Planejamento', icon: Target, end: false },
 ] as const;
 const billsNav = { to: '/app/contas', label: 'Contas', icon: FileText, end: false } as const;
+const projectsNav = { to: '/app/projetos', label: 'Projetos', icon: FolderKanban, end: false } as const;
 const reportsNav = { to: '/app/relatorios', label: 'Relatórios', icon: BarChart3, end: false } as const;
 
 export function AppLayout() {
@@ -27,7 +28,7 @@ export function AppLayout() {
   useEffect(() => {
     void syncPush();
   }, []);
-  const nav = workspace?.type === 'business' ? [...baseNav, billsNav, reportsNav] : [...baseNav, reportsNav];
+  const nav = workspace?.type === 'business' ? [...baseNav, billsNav, projectsNav, reportsNav] : [...baseNav, projectsNav, reportsNav];
 
   return (
     <div className="min-h-screen">
@@ -94,7 +95,7 @@ export function AppLayout() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              clsx('flex flex-col items-center gap-1 py-2.5 text-[0.7rem] font-semibold', isActive ? 'text-brand' : 'text-mute')
+              clsx('flex min-w-0 flex-col items-center gap-1 truncate py-2.5 font-semibold', nav.length > 5 ? 'text-[0.62rem]' : 'text-[0.7rem]', isActive ? 'text-brand' : 'text-mute')
             }
           >
             <Icon size={20} aria-hidden="true" />

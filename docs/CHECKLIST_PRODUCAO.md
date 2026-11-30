@@ -25,6 +25,7 @@ Depois de mudar qualquer variável: Deploys > Trigger deploy > **Clear cache and
 - Lançamentos > Importar extrato (um CSV pequeno) e apagar os de teste.
 - Minha conta > Saldo inicial: alterar e conferir que o saldo do painel muda.
 - Plano e cobrança: aparece o botão de Pix (sem o aviso de "não disponível").
+- Projetos: criar um projeto, adicionar 2 gastos, encerrar e conferir a revisão (e apagar os lançamentos de teste depois).
 - Minha conta > Lembretes: ativar e usar "Enviar teste" (no celular, com o app instalado).
 - Tocar no nome "CaixaPro" no topo leva ao Resumo; no celular, tocar num campo não dá zoom.
 - Abrir no celular instalado (PWA) e repetir o login.

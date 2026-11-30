@@ -16,6 +16,14 @@ export function mapDbError(error: unknown): string {
   }
   if (msg.includes('BUDGET_ALREADY_EXISTS')) return 'Já existe um orçamento para essa categoria. Edite o que já existe.';
   if (msg.includes('BUDGET_NEEDS_EXPENSE_CATEGORY')) return 'Orçamentos só podem ser criados para categorias de despesa.';
+  if (msg.includes('PROJECT_ACTIVE_LIMIT_REACHED')) {
+    return `O plano Free permite ${PLANS.free.limits.maxActiveProjects} projetos em andamento ao mesmo tempo. Encerre um para criar ou reabrir outro, ou conheça o plano Pro.`;
+  }
+  if (msg.includes('PROJECT_LIMIT_REACHED')) return 'Você atingiu o limite de 200 projetos. Exclua um que não use mais para criar outro.';
+  if (msg.includes('PROJECT_ENTRIES_LIMIT')) return 'Este projeto atingiu o limite de 2.000 gastos. Encerre-o e comece um novo.';
+  if (msg.includes('PROJECT_CLOSED')) return 'Este projeto está encerrado. Reabra o projeto para alterar os gastos.';
+  if (msg.includes('ENTRY_LOCKED')) return 'Este gasto já foi tratado no extrato e não pode mais ser alterado.';
+  if (msg.includes('TOO_MANY_ITEMS')) return 'São gastos demais de uma vez. Tente de novo.';
   if (msg.includes('FEATURE_NOT_AVAILABLE')) return 'Este recurso faz parte do plano Pro.';
   if (msg.includes('BUSINESS_ONLY')) return 'Contas a pagar e a receber estão disponíveis só para espaços de negócio.';
   if (msg.includes('ALREADY_PAID')) return 'Esta conta já foi baixada.';

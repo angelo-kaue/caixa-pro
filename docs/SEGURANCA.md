@@ -11,7 +11,7 @@ mas cobre o que está ao alcance do código e do banco.
 
 ## O que foi melhorado (atualização 8)
 - **Login contra tentativas em massa:** verificação anti-robô (Cloudflare Turnstile) em login, cadastro e recuperação de senha; espera crescente na tela depois de 5 erros seguidos (30s até 5 min); senha nova com 10+ caracteres, sem senhas comuns e sem o nome do e-mail.
-- **Cabeçalhos do site:** `object-src 'none'`, `Cross-Origin-Opener-Policy`, `Permissions-Policy` ampliada.
+- **Cabeçalhos do site:** `object-src 'none'`, `frame-src` restrito ao Cloudflare e `Permissions-Policy` bloqueando câmera, microfone, localização e pagamento. (Um `Cross-Origin-Opener-Policy` e o bloqueio de sensores de movimento foram testados e retirados por precaução, porque a verificação anti-robô do Cloudflare usa sinais do aparelho e podia falhar em alguns celulares.)
 - **Pagamento:** o app só redireciona para páginas do Mercado Pago (defesa extra contra redirecionamento falso).
 - **Dependências:** `supabase-js` e `react-router` atualizados (vulnerabilidades corrigidas).
 
@@ -32,6 +32,14 @@ por isso os passos abaixo (fora do código) são necessários.
 7. **Contas:** ligue verificação em duas etapas no GitHub, Netlify, Supabase, Mercado Pago e Cloudflare. No GitHub, proteja a branch `main`.
 8. **Segredos no histórico:** rode `git log --all --oneline -- .env.local .env`. Se aparecer algum commit, troque as chaves (a `anon` pode ficar, as demais não).
 9. **Cópias de segurança:** confira em Supabase > Database > Backups o que o seu plano oferece; se não houver backup diário, exporte os dados com regularidade.
+
+## Se o CAPTCHA falhar para alguém
+A tela mostra o **código do erro** do Cloudflare e uma orientação. Os mais comuns:
+- `script`: o navegador não conseguiu carregar a verificação (internet fraca, bloqueador de anúncios ou rastreamento).
+- `2001xx`: data ou hora do aparelho errada. Ativar data e hora automáticas resolve.
+- `1101xx`, `1102xx` e `4000xx`: endereço não autorizado no widget do Turnstile. Conferir os nomes de host (`appcaixapro.com.br`).
+- `300xxx`: o navegador bloqueou a verificação (bloqueador, navegador antigo, ou o site aberto dentro de outro app como Instagram ou WhatsApp).
+O botão "Tentar de novo" refaz a verificação sem recarregar a página. Se muita gente falhar ao mesmo tempo, desligue temporariamente o CAPTCHA em Supabase > Authentication > Attack Protection e investigue pelo código.
 
 ## Próximas melhorias sugeridas
 - Pedir a senha de novo antes de excluir a conta.

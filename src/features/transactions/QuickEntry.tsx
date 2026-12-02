@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { CornerDownLeft, SlidersHorizontal } from 'lucide-react';
+import { CornerDownLeft, PenLine, Plus, SlidersHorizontal } from 'lucide-react';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { ruleKeywordFromDescription } from '@/domain/categorizer';
@@ -153,7 +153,19 @@ export function QuickEntry() {
   const categoryName = parsed ? (findCategory(parsed.kind, parsed.categoryName)?.name ?? null) : null;
 
   return (
-    <section aria-label="Lançamento rápido" className="border-b border-line pb-5">
+    <section
+      aria-label="Lançamento rápido"
+      className="rounded-xl border-2 border-brand/50 bg-surface p-4 shadow-[0_0_0_4px_rgba(34,197,94,0.08)] sm:p-5"
+    >
+      <div className="mb-3 flex items-start gap-3">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand" aria-hidden="true">
+          <PenLine size={18} />
+        </span>
+        <div>
+          <h2 className="text-lg font-bold leading-tight">Registrar receita ou despesa</h2>
+          <p className="mt-0.5 text-sm text-mute">Escreva aqui o que você gastou ou recebeu e toque em “Registrar”.</p>
+        </div>
+      </div>
       <form onSubmit={onSubmit} className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
           <label htmlFor="quick-entry" className="sr-only">
@@ -166,28 +178,27 @@ export function QuickEntry() {
             onChange={(e) => setText(e.target.value)}
             maxLength={200}
             autoComplete="off"
-            placeholder='Ex.: "50 Uber" ou "Recebi 2500"'
-            className="h-12 w-full rounded-md border border-line bg-canvas2 px-4 pr-10 text-[0.95rem] placeholder:text-faint focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
+            placeholder='Digite aqui. Ex.: "50 Uber" ou "Recebi 2500"'
+            className="input-large h-14 w-full rounded-lg border-2 border-line2 bg-canvas2 px-4 pr-11 text-lg placeholder:text-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40"
           />
-          <CornerDownLeft size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-faint" aria-hidden="true" />
+          <CornerDownLeft size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-faint" aria-hidden="true" />
         </div>
-        <div className="flex gap-2">
-          <Button type="submit" size="lg" loading={saving} className="flex-1 sm:flex-none">
-            Registrar
-          </Button>
-          <Button
-            variant="secondary"
-            size="lg"
-            aria-label="Preencher detalhes manualmente"
-            onClick={() => setDraft({ values: emptyValues(), notices: [], suggestedCategoryId: '', title: 'Novo lançamento' })}
-          >
-            <SlidersHorizontal size={18} aria-hidden="true" />
-            <span className="hidden sm:inline">Detalhado</span>
-          </Button>
-        </div>
+        <Button type="submit" size="lg" loading={saving} className="h-14 px-7 text-base sm:flex-none">
+          <Plus size={20} aria-hidden="true" /> Registrar
+        </Button>
       </form>
+      <div className="mt-3 flex">
+        <Button
+          variant="ghost"
+          size="sm"
+          aria-label="Preencher detalhes manualmente"
+          onClick={() => setDraft({ values: emptyValues(), notices: [], suggestedCategoryId: '', title: 'Novo lançamento' })}
+        >
+          <SlidersHorizontal size={16} aria-hidden="true" /> Prefere preencher passo a passo?
+        </Button>
+      </div>
 
-      <div className="mt-2.5 min-h-[1.5rem] text-sm" aria-live="polite">
+      <div className="mt-2 min-h-[1.5rem] text-sm" aria-live="polite">
         {parsed ? (
           parsed.amountCents === null ? (
             <span className="text-faint">Inclua o valor, por exemplo: {parsed.description || 'Uber'} 50</span>
@@ -206,7 +217,7 @@ export function QuickEntry() {
             </span>
           )
         ) : (
-          usage?.count === 0 ? (
+          usage != null && usage.count < 10 ? (
             <span className="flex flex-wrap items-center gap-2 text-faint">
               <span>Experimente:</span>
               {EXAMPLES.map((ex) => (
@@ -217,7 +228,7 @@ export function QuickEntry() {
                     setText(ex);
                     inputRef.current?.focus();
                   }}
-                  className="rounded-md border border-line px-2.5 py-1 text-xs font-semibold text-mute transition-colors hover:border-line2 hover:text-fg"
+                  className="rounded-md border border-line2 px-3 py-1.5 text-sm font-semibold text-mute transition-colors hover:border-brand hover:text-fg"
                 >
                   {ex}
                 </button>

@@ -317,7 +317,11 @@ function QuickAdd({ wsId, projectId, onAdded }: { wsId: string; projectId: strin
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-label="Registrar gasto" className="space-y-3 rounded-lg border border-line bg-surface p-4">
+    <form onSubmit={submit} noValidate aria-label="Registrar gasto" className="space-y-3 rounded-xl border-2 border-brand/50 bg-surface p-4 sm:p-5">
+      <div>
+        <h2 className="text-lg font-bold leading-tight">Registrar gasto neste projeto</h2>
+        <p className="mt-0.5 text-sm text-mute">Fica só neste projeto. Não vai para o seu extrato até você encerrar e escolher.</p>
+      </div>
       {serverError && <Alert tone="error">{serverError}</Alert>}
       <div className="grid gap-3 sm:grid-cols-[9rem_1fr_9.5rem_auto] sm:items-start">
         <Input ref={amountRef} label="Valor (R$)" inputMode="decimal" placeholder="0,00" value={amount} onChange={(e) => setAmount(e.target.value)} error={errors.amount} />

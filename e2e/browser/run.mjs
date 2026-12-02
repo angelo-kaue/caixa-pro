@@ -395,12 +395,21 @@ for (const [name, ua, waitMs, expected] of [
     await page.goto(BASE + '/app/lancamentos', { waitUntil: 'networkidle0' });
     if ((await page.evaluate(() => document.body.innerText)).includes('R$ 10,00')) note('FALHA', 'ui-desfazer', 'o lançamento continuou no histórico depois de desfeito');
 
-    // botão "+" depois de rolar
+    // botão "+": só aparece ao rolar PARA CIMA e some sozinho (não pode ficar parado por cima do extrato)
+    const fabHidden = () => page.evaluate(() => document.querySelector('button[aria-label="Novo lançamento"]')?.getAttribute('aria-hidden') === 'true');
     await page.evaluate(() => window.scrollTo(0, 700));
     await new Promise((r) => setTimeout(r, 400));
+    if (!(await fabHidden())) note('FALHA', 'ui-fab', 'o botão + apareceu ao descer a página');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await new Promise((r) => setTimeout(r, 400));
     const fab = await page.$('button[aria-label="Novo lançamento"]');
-    if (!fab) throw new Error('botão + não apareceu depois de rolar');
+    if (!fab) throw new Error('botão + não existe na página');
+    if (await fabHidden()) note('FALHA', 'ui-fab', 'o botão + não apareceu ao subir a página');
     await page.screenshot({ path: `${OUT}/ui-fab.png` });
+    await new Promise((r) => setTimeout(r, 3200));
+    if (!(await fabHidden())) note('FALHA', 'ui-fab', 'o botão + não sumiu sozinho');
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await new Promise((r) => setTimeout(r, 400));
     await fab.click();
     await page.waitForFunction(() => window.scrollY < 60, { timeout: 5000 });
     const focused = await page.evaluate(() => document.activeElement?.id === 'quick-entry');

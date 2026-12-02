@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BarChart3, FileText, FolderKanban, LayoutDashboard, List, Target, UserRound } from 'lucide-react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 import { PLANS } from '@/config/plans';
 import { Badge } from '@/components/ui/Badge';
@@ -10,6 +10,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { syncPush } from '@/features/notifications/push';
 import { QuickEntry } from '@/features/transactions/QuickEntry';
 import { QuickEntryFab } from './QuickEntryFab';
+import { showsQuickEntry } from './quickEntryRoutes';
 import { useWorkspace } from '@/features/workspace/WorkspaceProvider';
 
 const baseNav = [
@@ -25,6 +26,8 @@ export function AppLayout() {
   const { workspace, plan } = useWorkspace();
   const { signOut } = useAuth();
   const [leaving, setLeaving] = useState(false);
+  const { pathname } = useLocation();
+  const showQuickEntry = showsQuickEntry(pathname);
   useEffect(() => {
     void syncPush();
   }, []);
@@ -77,12 +80,12 @@ export function AppLayout() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 sm:pb-12">
-        <QuickEntry />
-        <div className="pt-6">
+        {showQuickEntry && <QuickEntry />}
+        <div className={showQuickEntry ? 'pt-6' : undefined}>
           <Outlet />
         </div>
       </main>
-      <QuickEntryFab />
+      {showQuickEntry && <QuickEntryFab />}
 
       <nav
         aria-label="Principal (mobile)"

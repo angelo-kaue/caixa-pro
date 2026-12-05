@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pencil, Receipt, Search, SlidersHorizontal, Trash2, Upload } from 'lucide-react';
 import clsx from 'clsx';
 import { Alert } from '@/components/ui/Alert';
+import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input, Select } from '@/components/ui/Field';
@@ -11,6 +12,7 @@ import type { Kind } from '@/domain/categorizer';
 import { ruleKeywordFromDescription } from '@/domain/categorizer';
 import { formatDateBR, formatRelativeDate, todayISO } from '@/domain/dates';
 import { formatCentsForInput, formatCentsToBRL } from '@/domain/money';
+import { isScheduled } from '@/domain/scheduled';
 import { mapDbError } from '@/services/dbErrors';
 import { deleteTransaction, listTransactions, updateTransaction, type SortKey, type TxFilters } from '@/services/transactionService';
 import { saveRule } from '@/services/workspaceService';
@@ -216,7 +218,14 @@ export function TransactionsPage() {
                         <span className="hidden sm:inline">{formatDateBR(t.occurred_on)}</span>
                       </td>
                       <td>
-                        <span className="block font-medium">{t.description}</span>
+                        <span className="block font-medium">
+                          {t.description}
+                          {isScheduled(t.occurred_on, todayISO()) && (
+                            <span className="ml-2 align-middle">
+                              <Badge>Programado</Badge>
+                            </span>
+                          )}
+                        </span>
                         <span className="text-xs text-faint sm:hidden">{t.category_id ? (catName.get(t.category_id) ?? 'Sem categoria') : 'Sem categoria'}</span>
                       </td>
                       <td className="hidden text-mute sm:table-cell">{t.category_id ? (catName.get(t.category_id) ?? '—') : 'Sem categoria'}</td>

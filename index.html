@@ -20,12 +20,28 @@
     <meta property="og:image" content="__SITE_URL__/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>CaixaPro — Controle seu dinheiro. Entenda suas escolhas.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="__SUPABASE_URL__" crossorigin />
+    <style>
+      html, body { margin: 0; background: #050505; }
+      #splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #f5f5f5; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      #splash .brand { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+      #splash .brand span span { color: #22c55e; }
+      #splash .bar { width: 96px; height: 3px; border-radius: 3px; background: #1f1f1f; overflow: hidden; }
+      #splash .bar::after { content: ''; display: block; width: 40%; height: 100%; background: #22c55e; animation: splash-run 1.1s ease-in-out infinite; }
+      @keyframes splash-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+      @media (prefers-reduced-motion: reduce) { #splash .bar::after { animation: none; width: 100%; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="splash" role="status" aria-label="Abrindo o CaixaPro">
+        <div class="brand">
+          <svg width="44" height="44" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#22C55E"/><path d="M8 21.5 13.5 16l3.5 3.5L24 11.5" stroke="#050505" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Caixa<span>Pro</span></span>
+        </div>
+        <div class="bar" aria-hidden="true"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

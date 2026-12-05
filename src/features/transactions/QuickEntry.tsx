@@ -6,6 +6,7 @@ import { ruleKeywordFromDescription } from '@/domain/categorizer';
 import { formatDateBR, todayISO } from '@/domain/dates';
 import { formatCentsForInput, formatCentsToBRL } from '@/domain/money';
 import { parseQuickEntry, type ParsedEntry } from '@/domain/parser';
+import { isScheduled } from '@/domain/scheduled';
 import { newUuid } from '@/lib/uuid';
 import { mapDbError } from '@/services/dbErrors';
 import { createTransaction, deleteTransaction, hasSimilarTransaction, type TxInput } from '@/services/transactionService';
@@ -91,7 +92,9 @@ export function QuickEntry() {
       setMessage({
         tone: 'success',
         undoId: newId,
-        text: `Registrado: ${input.description} · ${formatCentsToBRL(input.amountCents)} · ${input.kind === 'income' ? 'Receita' : 'Despesa'}`,
+        text: isScheduled(input.occurredOn, todayISO())
+          ? `Programado para ${formatDateBR(input.occurredOn)}: ${input.description} · ${formatCentsToBRL(input.amountCents)}. Entra no saldo nesse dia.`
+          : `Registrado: ${input.description} · ${formatCentsToBRL(input.amountCents)} · ${input.kind === 'income' ? 'Receita' : 'Despesa'}`,
       });
       setText('');
       return null;

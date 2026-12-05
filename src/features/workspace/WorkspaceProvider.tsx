@@ -6,7 +6,7 @@ import { mapDbError } from '@/services/dbErrors';
 import { getSubscription } from '@/services/billingService';
 import { generateRecurring } from '@/services/planningService';
 import { countTransactionsBetween } from '@/services/transactionService';
-import { getMyWorkspace, getWorkspacePlan, listCategories, listRules } from '@/services/workspaceService';
+import { getBootstrap, getMyWorkspace, getWorkspacePlan, listCategories, listRules } from '@/services/workspaceService';
 import type { Category, CategoryRuleRow, SubscriptionInfo, Workspace } from '@/types/db';
 import { useAuth } from '@/features/auth/AuthProvider';
 
@@ -57,6 +57,22 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     setStatus('loading');
     setError(null);
     try {
+      // Caminho rápido: tudo em uma chamada. Se a função ainda não existir no banco (ou falhar), usa o caminho antigo.
+      const boot = await getBootstrap().catch(() => null);
+      if (boot) {
+        if (!boot.workspace) {
+          setWorkspace(null);
+          setStatus('none');
+          return;
+        }
+        setWorkspace(boot.workspace);
+        setPlan(boot.plan);
+        setSubscription(boot.subscription);
+        setCategories(boot.categories);
+        setRuleRows(boot.rules);
+        setStatus('ready');
+        return;
+      }
       const ws = await getMyWorkspace();
       if (!ws) {
         setWorkspace(null);
@@ -118,13 +134,17 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (status !== 'ready' || !wsId || !hasFeature(plan, 'recurring')) return;
     let active = true;
-    void generateRecurring(wsId)
-      .then((n) => {
-        if (active && n > 0) setDataVersion((v) => v + 1);
-      })
-      .catch(() => undefined);
+    // Espera as primeiras telas carregarem para não disputar a rede na abertura.
+    const timer = window.setTimeout(() => {
+      void generateRecurring(wsId)
+        .then((n) => {
+          if (active && n > 0) setDataVersion((v) => v + 1);
+        })
+        .catch(() => undefined);
+    }, 2500);
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, [status, wsId, plan]);
 

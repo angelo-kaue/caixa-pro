@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { BarChart3, FileText, FolderKanban, LayoutDashboard, List, Target, UserRound } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
@@ -10,6 +10,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { syncPush } from '@/features/notifications/push';
 import { QuickEntry } from '@/features/transactions/QuickEntry';
 import { QuickEntryFab } from './QuickEntryFab';
+import { Loading } from '@/features/workspace/guards';
 import { showsQuickEntry } from './quickEntryRoutes';
 import { useWorkspace } from '@/features/workspace/WorkspaceProvider';
 
@@ -29,7 +30,9 @@ export function AppLayout() {
   const { pathname } = useLocation();
   const showQuickEntry = showsQuickEntry(pathname);
   useEffect(() => {
-    void syncPush();
+    // Não é urgente: espera o app abrir para não disputar a rede.
+    const timer = window.setTimeout(() => void syncPush(), 4000);
+    return () => window.clearTimeout(timer);
   }, []);
   const nav = workspace?.type === 'business' ? [...baseNav, billsNav, projectsNav, reportsNav] : [...baseNav, projectsNav, reportsNav];
 
@@ -82,7 +85,9 @@ export function AppLayout() {
       <main className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 sm:pb-12">
         {showQuickEntry && <QuickEntry />}
         <div className={showQuickEntry ? 'pt-6' : undefined}>
-          <Outlet />
+          <Suspense fallback={<Loading />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
       {showQuickEntry && <QuickEntryFab />}

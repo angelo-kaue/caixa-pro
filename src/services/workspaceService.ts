@@ -1,6 +1,6 @@
 import type { PlanId } from '@/config/plans';
 import { getSupabase } from '@/lib/supabase';
-import type { Category, CategoryRuleRow, Workspace, WorkspaceType } from '@/types/db';
+import type { Category, CategoryRuleRow, SubscriptionInfo, Workspace, WorkspaceType } from '@/types/db';
 
 export async function getMyWorkspace(): Promise<Workspace | null> {
   const { data, error } = await getSupabase()
@@ -10,6 +10,29 @@ export async function getMyWorkspace(): Promise<Workspace | null> {
     .maybeSingle();
   if (error) throw error;
   return (data as Workspace | null) ?? null;
+}
+
+export interface Bootstrap {
+  workspace: Workspace | null;
+  plan: PlanId;
+  subscription: SubscriptionInfo | null;
+  categories: Category[];
+  rules: CategoryRuleRow[];
+}
+
+/** Espaço de trabalho, plano, assinatura, categorias e regras em UMA chamada (uma viagem de rede a menos ao abrir o app). */
+export async function getBootstrap(): Promise<Bootstrap> {
+  const { data, error } = await getSupabase().rpc('app_bootstrap');
+  if (error) throw error;
+  const d = data as Partial<Bootstrap> | null;
+  if (!d || typeof d !== 'object' || !('workspace' in d)) throw new Error('INVALID_BOOTSTRAP');
+  return {
+    workspace: d.workspace ?? null,
+    plan: d.plan ?? 'free',
+    subscription: d.subscription ?? null,
+    categories: Array.isArray(d.categories) ? d.categories : [],
+    rules: Array.isArray(d.rules) ? d.rules : [],
+  };
 }
 
 export async function getWorkspacePlan(workspaceId: string): Promise<PlanId> {

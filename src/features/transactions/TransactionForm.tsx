@@ -4,7 +4,8 @@ import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
 import { Input, Select } from '@/components/ui/Field';
 import type { Kind } from '@/domain/categorizer';
-import { isValidYMD, splitISO } from '@/domain/dates';
+import { isValidYMD, splitISO, todayISO } from '@/domain/dates';
+import { isScheduled } from '@/domain/scheduled';
 import { parseMoneyToCents } from '@/domain/money';
 import type { PaymentMethod } from '@/domain/parser';
 import type { TxInput } from '@/services/transactionService';
@@ -126,7 +127,14 @@ export function TransactionForm({ initial, submitLabel, notices = [], onSubmit, 
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Valor (R$)" inputMode="decimal" placeholder="0,00" value={v.amountText} onChange={(e) => set('amountText', e.target.value)} error={errors.amount} />
-        <Input label="Data" type="date" value={v.occurredOn} onChange={(e) => set('occurredOn', e.target.value)} error={errors.date} />
+        <Input
+          label="Data"
+          type="date"
+          value={v.occurredOn}
+          onChange={(e) => set('occurredOn', e.target.value)}
+          error={errors.date}
+          hint={isScheduled(v.occurredOn, todayISO()) ? 'Data futura: fica programado e só entra no saldo nesse dia.' : undefined}
+        />
       </div>
       <Input label="Descrição" maxLength={140} value={v.description} onChange={(e) => set('description', e.target.value)} error={errors.description} />
       <div className="grid gap-4 sm:grid-cols-2">

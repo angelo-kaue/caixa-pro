@@ -1,15 +1,9 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { Spinner } from '@/components/ui/Spinner';
+import { AppSplash } from '@/components/AppSplash';
 import { useAuth } from './AuthProvider';
 
-function FullScreenLoading() {
-  return (
-    <div className="flex min-h-screen items-center justify-center text-mute" role="status" aria-label="Carregando">
-      <Spinner className="h-6 w-6" />
-    </div>
-  );
-}
+const FullScreenLoading = AppSplash;
 
 /** Só renderiza para usuários autenticados; senão envia para o login guardando o destino. */
 export function RequireAuth({ children }: { children: ReactNode }) {

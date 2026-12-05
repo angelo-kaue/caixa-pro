@@ -5,10 +5,13 @@ import clsx from 'clsx';
 import { Alert } from '@/components/ui/Alert';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Field';
+import { Badge } from '@/components/ui/Badge';
 import { Money } from '@/components/ui/Money';
 import { PLANS, hasFeature } from '@/config/plans';
 import { formatMonthYearBR, formatRelativeDate, monthBounds, shiftMonth, todayISO } from '@/domain/dates';
+import { formatCentsToBRL } from '@/domain/money';
 import { budgetProgress } from '@/domain/progress';
+import { isScheduled } from '@/domain/scheduled';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { listBudgets } from '@/services/planningService';
 import { mapDbError } from '@/services/dbErrors';
@@ -142,7 +145,24 @@ export function DashboardPage() {
               <p className={clsx('num mt-2 text-[2.75rem] font-extrabold leading-none tracking-tight', summary.balance_cents < 0 && 'text-expense')}>
                 <Money cents={summary.balance_cents} className="text-[inherit]" />
               </p>
-              <p className="mt-2 max-w-xl text-xs text-faint">Saldo inicial somado aos lançamentos que você registrou. Não é o saldo da sua conta bancária.</p>
+              <p className="mt-2 max-w-xl text-xs text-faint">Saldo inicial somado aos lançamentos que você registrou até hoje. Não é o saldo da sua conta bancária.</p>
+              {summary.upcoming_count > 0 && (
+                <p className="mt-3 max-w-xl text-sm text-mute">
+                  <strong className="text-fg">Programados:</strong>{' '}
+                  {summary.upcoming_expense_cents > 0 && (
+                    <>
+                      despesas de <Money cents={summary.upcoming_expense_cents} tone="expense" />
+                    </>
+                  )}
+                  {summary.upcoming_expense_cents > 0 && summary.upcoming_income_cents > 0 && ' e '}
+                  {summary.upcoming_income_cents > 0 && (
+                    <>
+                      receitas de <Money cents={summary.upcoming_income_cents} tone="income" />
+                    </>
+                  )}
+                  . Entram no saldo na data de cada um.
+                </p>
+              )}
 
               <dl className="mt-6 grid grid-cols-3 divide-x divide-line border-y border-line sm:mt-8">
                 <div className="min-w-0 py-3 pr-2 sm:py-4 sm:pr-6">
@@ -158,6 +178,18 @@ export function DashboardPage() {
                   <dd className="mt-1 whitespace-nowrap text-[0.85rem] sm:text-xl"><Money cents={result} tone="auto" /></dd>
                 </div>
               </dl>
+              {(summary.scheduled_expense_cents > 0 || summary.scheduled_income_cents > 0) && (
+                <p className="mt-2 text-xs text-faint">
+                  Os totais deste período incluem{' '}
+                  {[
+                    summary.scheduled_expense_cents > 0 && `${formatCentsToBRL(summary.scheduled_expense_cents)} em despesas`,
+                    summary.scheduled_income_cents > 0 && `${formatCentsToBRL(summary.scheduled_income_cents)} em receitas`,
+                  ]
+                    .filter(Boolean)
+                    .join(' e ')}{' '}
+                  programados para os próximos dias.
+                </p>
+              )}
             </section>
 
             {business && <BillsGlance balanceCents={summary.balance_cents} />}
@@ -205,7 +237,14 @@ export function DashboardPage() {
                     <li key={t.id} className="flex items-center justify-between gap-4 py-3 text-sm">
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{t.description}</span>
-                        <span className="text-xs text-faint">{categoryName(t.category_id)} · {formatRelativeDate(t.occurred_on, today)}</span>
+                        <span className="text-xs text-faint">
+                          {categoryName(t.category_id)} · {formatRelativeDate(t.occurred_on, today)}
+                          {isScheduled(t.occurred_on, today) && (
+                            <span className="ml-2 align-middle">
+                              <Badge>Programado</Badge>
+                            </span>
+                          )}
+                        </span>
                       </span>
                       <Money cents={t.kind === 'income' ? t.amount_cents : -t.amount_cents} tone={t.kind} />
                     </li>

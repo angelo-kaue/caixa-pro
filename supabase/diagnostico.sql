@@ -18,6 +18,8 @@ from (values
   ('0009_edit_initial_balance', exists (select 1 from fn where proname = 'set_initial_balance')),
   ('0010_push_reminders', to_regclass('public.push_subscriptions') is not null and exists (select 1 from fn where proname = 'reminder_targets')),
   ('0011_projects', to_regclass('public.projects') is not null and exists (select 1 from fn where proname = 'launch_project_entries')),
+  ('0014_app_bootstrap', exists (select 1 from fn where proname = 'app_bootstrap')),
+  ('0013_scheduled_transactions', exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'workspace_summary' and p.pronargs = 4)),
   ('0012_project_limits', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'plans' and column_name = 'max_active_projects'))
 ) as m(migracao, aplicada)
 order by m.migracao;

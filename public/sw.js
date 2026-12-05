@@ -1,6 +1,8 @@
 /* CaixaPro service worker: cache apenas do "app shell" e de assets estáticos do próprio site.
  * NUNCA armazena respostas do Supabase nem de qualquer outra origem (dados financeiros). */
-const CACHE = 'caixapro-shell-v2';
+const CACHE = 'caixapro-shell-v3';
+/* Se a rede demorar mais que isso para entregar a página, abre a última versão guardada (e atualiza em segundo plano). */
+const NAV_TIMEOUT_MS = 2500;
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -16,6 +18,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/* Página (HTML): rede primeiro, para sempre pegar a versão mais nova. Se a rede estiver lenta ou cair, abre a última
+ * versão que funcionou (a mesma cujos arquivos já estão guardados). Só guardamos HTML de verdade: nunca outro tipo de arquivo. */
+async function handleNavigation(req, event) {
+  const network = fetch(req).then((res) => {
+    const type = res.headers.get('content-type') || '';
+    if (res.ok && type.includes('text/html')) {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put('/', copy));
+    }
+    return res;
+  });
+  try {
+    return await Promise.race([network, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), NAV_TIMEOUT_MS))]);
+  } catch (err) {
+    const hit = await caches.match('/');
+    if (hit) {
+      event.waitUntil(network.catch(() => undefined)); // deixa a rede terminar e atualizar o que está guardado
+      return hit;
+    }
+    return network; // sem nada guardado: espera a rede mesmo
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -24,7 +49,7 @@ self.addEventListener('fetch', (event) => {
 
   // Navegação: rede primeiro; offline cai no shell em cache (sem dados).
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).catch(() => caches.match('/').then((r) => r || Response.error())));
+    event.respondWith(handleNavigation(req, event));
     return;
   }
 

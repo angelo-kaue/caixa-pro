@@ -7,5 +7,5 @@ export const LEGAL = {
   reviewed: true,
   controllerName: 'Ângelo Kauê Alves de Sousa',
   contactEmail: 'angelo.kaue@hotmail.com',
-  updatedAt: '20 de outubro de 2026',
+  updatedAt: '4 de dezembro de 2026',
 } as const;

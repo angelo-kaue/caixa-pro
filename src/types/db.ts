@@ -46,6 +46,13 @@ export interface Summary {
   balance_cents: number;
   income_cents: number;
   expense_cents: number;
+  /** Parte dos totais do período com data futura (programada). */
+  scheduled_income_cents: number;
+  scheduled_expense_cents: number;
+  /** Tudo que está programado para depois de hoje (qualquer data). Não entra no saldo ainda. */
+  upcoming_income_cents: number;
+  upcoming_expense_cents: number;
+  upcoming_count: number;
   effective_from: string;
   categories: SummaryCategory[];
 }

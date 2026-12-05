@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
+import { AppSplash } from '@/components/AppSplash';
 import { Spinner } from '@/components/ui/Spinner';
 import { useWorkspace } from './WorkspaceProvider';
 
@@ -27,7 +28,7 @@ export function LoadError({ message, onRetry }: { message: string; onRetry: () =
 /** Garante que o usuário já configurou o espaço de trabalho antes de ver o app. */
 export function RequireWorkspace({ children }: { children: ReactNode }) {
   const { status, error, reload } = useWorkspace();
-  if (status === 'loading') return <Loading />;
+  if (status === 'loading') return <AppSplash />;
   if (status === 'error') return <LoadError message={error ?? 'Não foi possível carregar seus dados.'} onRetry={() => void reload()} />;
   if (status === 'none') return <Navigate to="/app/configuracao" replace />;
   return <>{children}</>;

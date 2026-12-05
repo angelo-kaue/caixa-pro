@@ -97,9 +97,10 @@ const PRIVACY: LegalSection[] = [
     title: '2. Quais dados tratamos',
     paragraphs: [
       'Dados da conta: e-mail e senha (a senha é guardada de forma protegida pelo provedor de autenticação; nós não a vemos).',
-      'Dados financeiros que você mesmo registra: lançamentos (valores, datas, descrições, categorias, formas de pagamento), orçamentos, metas, recorrências, contas a pagar e a receber, saldo inicial e o nome do seu espaço de trabalho.',
+      'Dados financeiros que você mesmo registra: lançamentos (valores, datas, descrições, categorias, formas de pagamento), orçamentos, metas, recorrências, projetos, contas a pagar e a receber, saldo inicial e o nome do seu espaço de trabalho.',
       'Dados de cobrança: quando você contrata o Pro, o Mercado Pago processa o pagamento. Nós recebemos apenas o status, o valor, as datas e identificadores da cobrança. Não recebemos o número do seu cartão.',
       'Dados técnicos: registros de funcionamento do serviço (por exemplo, erros e chamadas), usados para segurança e correção de falhas.',
+      'Lembretes (opcional): se você ativar, guardamos o endereço técnico e as chaves que o seu navegador gera para receber notificações. Eles não contêm dados financeiros, e o texto do lembrete é genérico.',
     ],
   },
   {
@@ -118,14 +119,14 @@ const PRIVACY: LegalSection[] = [
   {
     title: '5. Com quem compartilhamos',
     paragraphs: [
-      'Usamos fornecedores que tratam dados em nosso nome: Supabase (banco de dados, autenticação e funções do servidor), Netlify (hospedagem do site) e Mercado Pago (pagamentos). Os servidores desses fornecedores podem estar fora do Brasil, e adotamos fornecedores que oferecem salvaguardas compatíveis com a LGPD.',
-      'O site carrega fontes do Google Fonts, o que pode expor o seu endereço IP ao Google. Também podemos compartilhar dados quando a lei ou uma ordem judicial exigir.',
+      'Usamos fornecedores que tratam dados em nosso nome: Supabase (banco de dados, autenticação e funções do servidor), Netlify (hospedagem do site), Mercado Pago (pagamentos) e Cloudflare (verificação anti-robô nas telas de entrada, cadastro e recuperação de senha, que pode tratar o seu endereço IP e sinais do navegador). Os servidores desses fornecedores podem estar fora do Brasil, e adotamos fornecedores que oferecem salvaguardas compatíveis com a LGPD.',
+      'Se você ativar os lembretes, a entrega da notificação passa pelo serviço de notificações do seu navegador (Google, Apple, Mozilla ou Microsoft, conforme o aparelho). As fontes do site são servidas pelo próprio CaixaPro. Também podemos compartilhar dados quando a lei ou uma ordem judicial exigir.',
     ],
   },
   {
     title: '6. Armazenamento no seu navegador',
     paragraphs: [
-      'Guardamos no navegador apenas o necessário para manter você conectado, para lembrar que você dispensou o aviso de instalação do aplicativo e para o funcionamento offline básico do aplicativo instalável (sem dados financeiros). Não usamos cookies de publicidade ou de rastreamento.',
+      'Guardamos no navegador apenas o necessário para manter você conectado, para lembrar que você dispensou o aviso de instalação ou o convite para ativar lembretes, para limitar tentativas de entrada seguidas, para receber os lembretes (se você ativar) e para o funcionamento offline básico do aplicativo instalável (sem dados financeiros). A verificação anti-robô do Cloudflare pode usar armazenamento próprio do navegador para funcionar. Não usamos cookies de publicidade ou de rastreamento.',
     ],
   },
   {

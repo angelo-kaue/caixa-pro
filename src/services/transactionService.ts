@@ -1,3 +1,4 @@
+import { todayISO } from '@/domain/dates';
 import type { Kind } from '@/domain/categorizer';
 import type { PaymentMethod } from '@/domain/parser';
 import { getSupabase } from '@/lib/supabase';
@@ -126,8 +127,21 @@ export async function countTransactionsBetween(workspaceId: string, from: string
   return count ?? 0;
 }
 
+const NO_SCHEDULED: Pick<Summary, 'scheduled_income_cents' | 'scheduled_expense_cents' | 'upcoming_income_cents' | 'upcoming_expense_cents' | 'upcoming_count'> = {
+  scheduled_income_cents: 0,
+  scheduled_expense_cents: 0,
+  upcoming_income_cents: 0,
+  upcoming_expense_cents: 0,
+  upcoming_count: 0,
+};
+
 export async function getSummary(workspaceId: string, from: string, to: string): Promise<Summary> {
-  const { data, error } = await getSupabase().rpc('workspace_summary', { p_workspace: workspaceId, p_from: from, p_to: to });
-  if (error) throw error;
-  return data as Summary;
+  const sb = getSupabase();
+  let res = await sb.rpc('workspace_summary', { p_workspace: workspaceId, p_from: from, p_to: to, p_today: todayISO() });
+  if (res.error?.code === 'PGRST202') {
+    // O banco ainda está na versão antiga (sem o dia de hoje): usa a chamada antiga, sem os lançamentos programados.
+    res = await sb.rpc('workspace_summary', { p_workspace: workspaceId, p_from: from, p_to: to });
+  }
+  if (res.error) throw res.error;
+  return { ...NO_SCHEDULED, ...(res.data as Summary) };
 }
